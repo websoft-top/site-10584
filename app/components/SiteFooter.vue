@@ -17,10 +17,8 @@
         <a-col :xs="24" :md="8">
           <div class="text-base font-semibold text-white">快速入口</div>
           <div class="mt-4 grid gap-2 text-sm text-gray-400">
-            <NuxtLink class="hover:text-white" to="/platform">平台能力</NuxtLink>
-            <NuxtLink class="hover:text-white" to="/products">产品矩阵</NuxtLink>
-            <NuxtLink class="hover:text-white" to="/market">模板/插件市场</NuxtLink>
-            <NuxtLink class="hover:text-white" to="/deploy">部署方案</NuxtLink>
+            <NuxtLink class="hover:text-white" to="/products">经营范围</NuxtLink>
+            <NuxtLink class="hover:text-white" to="/contact">联系我们</NuxtLink>
           </div>
         </a-col>
 
@@ -30,8 +28,21 @@
         </a-col>
       </a-row>
 
-      <div class="mt-10 border-t border-white/10 pt-6 text-xs text-gray-500">
-        © {{ year }} {{ siteName }}. All rights reserved.
+      <div
+        class="mt-10 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-gray-500 md:flex-row md:items-center md:justify-between"
+      >
+        <div>© {{ year }} {{ siteName }}. All rights reserved.</div>
+        <div class="tools flex items-center opacity-80 hover:opacity-90 text-gray-100 text-xs">
+          Powered by
+          <a
+            rel="nofollow"
+            href="https://site.websoft.top"
+            target="_blank"
+            class="text-white visited:text-white hover:text-gray-200 ml-1"
+          >
+            云·企业官网
+          </a>
+        </div>
       </div>
     </div>
   </a-layout-footer>
@@ -53,4 +64,3 @@ const year = new Date().getFullYear()
   padding: 0;
 }
 </style>
-
