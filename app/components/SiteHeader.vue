@@ -20,11 +20,7 @@
     <div v-if="showBrandbar" class="brandbar">
       <div class="mx-auto grid max-w-screen-xl grid-cols-12 items-center gap-6 px-4 py-8">
         <NuxtLink to="/" class="col-span-12 flex items-center gap-4 md:col-span-6">
-          <img class="brand-logo" :src="logoUrl" :alt="siteName" />
-          <div class="brand-title">
-            <div class="brand-name">{{ siteName }}</div>
-            <div class="brand-sub">{{ siteSlogan }}</div>
-          </div>
+          <img class="brand-logo" :src="`https://oss.wsdns.cn/20260127/989e5cf82b0847ed9168023baf68f4a9.png`" :alt="siteName" />
         </NuxtLink>
 
         <div class="col-span-12 text-right md:col-span-6">
@@ -320,7 +316,6 @@ const todayText = computed(() => {
 }
 
 .brand-logo {
-  width: 62px;
   height: 62px;
   object-fit: contain;
   display: block;

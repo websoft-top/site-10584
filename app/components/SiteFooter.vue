@@ -5,9 +5,9 @@
         <a-col :xs="24" :md="8">
           <div class="text-base font-semibold text-white">关注我们</div>
           <div class="mt-4 flex items-center gap-4">
-            <a-avatar shape="square" :size="96" />
+            <a-avatar shape="square" :size="96" src="https://oss.wsdns.cn/20260127/74041127623e4a8faa49a24e0818dae6.png" />
             <div class="text-sm leading-6 text-gray-400">
-              公众号/小程序
+              小程序
               <br />
               获取最新动态
             </div>
@@ -49,12 +49,27 @@
 </template>
 
 <script setup lang="ts">
+import { getCmsWebsiteFieldByCode } from '@/api/cms/cmsWebsiteField'
+
 const { data: siteInfo } = useSiteInfo()
 const siteName = computed(() => String((siteInfo.value as any)?.data?.websiteName || '桂乐淘'))
-const icpText = computed(() => {
-  const icp = (siteInfo.value as any)?.data?.icpNo
-  return icp ? `备案号：${icp}` : '备案号：'
+
+const { data: icpField } = useAsyncData('cms-website-field-icpNo', async () => {
+  try {
+    return await getCmsWebsiteFieldByCode('icpNo')
+  } catch {
+    return null
+  }
 })
+
+const icpNo = computed(() => {
+  const v = icpField.value?.value ?? icpField.value?.defaultValue
+  if (typeof v === 'string' && v.trim()) return v.trim()
+  const fallback = (siteInfo.value as any)?.data?.icpNo
+  return typeof fallback === 'string' ? fallback.trim() : ''
+})
+
+const icpText = computed(() => (icpNo.value ? `备案号：${icpNo.value}` : '备案号：'))
 const year = new Date().getFullYear()
 </script>
 

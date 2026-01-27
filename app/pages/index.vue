@@ -95,42 +95,42 @@
         </div>
       </div>
 
-      <div class="mt-6 grid grid-cols-12 gap-6">
-        <div class="col-span-12 lg:col-span-7">
-          <div class="panel">
-            <div class="section-pill">
-              <span class="pill-left">
-                <AppstoreOutlined />
-                业务板块
-              </span>
-              <span class="pill-right">SERVICES</span>
-            </div>
+<!--      <div class="mt-6 grid grid-cols-12 gap-6">-->
+<!--        <div class="col-span-12 lg:col-span-7">-->
+<!--          <div class="panel">-->
+<!--            <div class="section-pill">-->
+<!--              <span class="pill-left">-->
+<!--                <AppstoreOutlined />-->
+<!--                业务板块-->
+<!--              </span>-->
+<!--              <span class="pill-right">SERVICES</span>-->
+<!--            </div>-->
 
-            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <a-card
-                v-for="s in services"
-                :key="s.title"
-                class="guide-card service-card"
-                :bordered="true"
-                hoverable
-                @click="navigateTo('/products')"
-              >
-                <a-space>
-                  <a-avatar :size="44" class="guide-icon service-icon">
-                    <component :is="s.icon" />
-                  </a-avatar>
-                  <div>
-                    <div class="guide-title">{{ s.title }}</div>
-                    <div class="guide-desc">{{ s.desc }}</div>
-                  </div>
-                </a-space>
-              </a-card>
-            </div>
-          </div>
-        </div>
+<!--            <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">-->
+<!--              <a-card-->
+<!--                v-for="s in services"-->
+<!--                :key="s.title"-->
+<!--                class="guide-card service-card"-->
+<!--                :bordered="true"-->
+<!--                hoverable-->
+<!--                @click="navigateTo('/products')"-->
+<!--              >-->
+<!--                <a-space>-->
+<!--                  <a-avatar :size="44" class="guide-icon service-icon">-->
+<!--                    <component :is="s.icon" />-->
+<!--                  </a-avatar>-->
+<!--                  <div>-->
+<!--                    <div class="guide-title">{{ s.title }}</div>-->
+<!--                    <div class="guide-desc">{{ s.desc }}</div>-->
+<!--                  </div>-->
+<!--                </a-space>-->
+<!--              </a-card>-->
+<!--            </div>-->
+<!--          </div>-->
+<!--        </div>-->
 
 
-      </div>
+<!--      </div>-->
     </section>
 
     <section class="banner">
@@ -314,6 +314,7 @@ function scrollToCompany() {
 
 .panel {
   background: #fff;
+  height: 360px;
   border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: 10px;
   overflow: hidden;
