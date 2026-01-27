@@ -36,7 +36,7 @@
           Powered by
           <a
             rel="nofollow"
-            href="https://site.websoft.top"
+            href="https://glt.websoft.top"
             target="_blank"
             class="text-white visited:text-white hover:text-gray-200 ml-1"
           >
