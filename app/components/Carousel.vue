@@ -8,15 +8,16 @@
           :autoplay-speed="autoplaySpeed"
           :dots="dotsEnabled"
           :effect="effect"
+          :style="{ height: heightCss }"
         >
-          <div v-for="it in normalizedItems" :key="it.src" class="carousel-item">
+          <div v-for="it in normalizedItems" :key="it.src" class="carousel-item" :style="{ height: heightCss }">
             <NuxtLink
               v-if="it.href && !isExternal(it.href)"
               :to="it.href"
               class="carousel-link"
               aria-label="carousel-slide"
             >
-              <div class="carousel-bg" :style="{ backgroundImage: `url(${it.src})` }"></div>
+              <img class="carousel-img" :src="it.src" :alt="it.alt || 'slide'" loading="lazy" />
             </NuxtLink>
             <a
               v-else-if="it.href"
@@ -26,14 +27,14 @@
               rel="noopener noreferrer"
               aria-label="carousel-slide"
             >
-              <div class="carousel-bg" :style="{ backgroundImage: `url(${it.src})` }"></div>
+              <img class="carousel-img" :src="it.src" :alt="it.alt || 'slide'" loading="lazy" />
             </a>
-            <div v-else class="carousel-bg" :style="{ backgroundImage: `url(${it.src})` }"></div>
+            <img v-else class="carousel-img" :src="it.src" :alt="it.alt || 'slide'" loading="lazy" />
           </div>
         </a-carousel>
 
         <template #fallback>
-          <div class="carousel-bg" :style="{ height: heightCss, backgroundImage: `url(${fallbackSrc})` }"></div>
+          <img class="carousel-img" :style="{ height: heightCss }" :src="fallbackSrc" alt="slide" />
         </template>
       </ClientOnly>
     </div>
@@ -44,6 +45,7 @@
 type CarouselItem = {
   src: string
   href?: string
+  alt?: string
 }
 
 const props = withDefaults(
@@ -77,8 +79,6 @@ function isExternal(href: string) {
 <style scoped>
 .carousel-panel {
   background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
-  border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 }
@@ -96,11 +96,11 @@ function isExternal(href: string) {
   height: 100%;
 }
 
-.carousel-bg {
+.carousel-img {
+  width: 100%;
   height: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  object-fit: cover;
+  display: block;
 }
 
 .carousel :deep(.slick-list),
