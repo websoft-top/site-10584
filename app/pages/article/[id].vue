@@ -215,7 +215,7 @@ const {
   async () => {
     if (!isValidNavigationId.value) return null
     return await pageCmsArticle({
-      navigationId: navigationId.value,
+      categoryId: navigationId.value,
       page: page.value,
       limit: limit.value,
       keywords: keywords.value || undefined
