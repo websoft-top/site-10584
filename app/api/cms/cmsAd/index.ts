@@ -104,3 +104,13 @@ export async function getCmsAd(id: number) {
   }
   return Promise.reject(new Error(res.data.message));
 }
+
+export async function getAdByCode(code: string){
+    const res = await request.get<ApiResult<CmsAd>>(
+        MODULES_API_URL + '/cms/cms-ad/getByCode/' + code
+    );
+    if (res.data.code === 0 && res.data.data) {
+        return res.data.data;
+    }
+    return Promise.reject(new Error(res.data.message));
+}
