@@ -106,7 +106,7 @@ export async function getShopGoods(id: number) {
 }
 
 export async function getCount(params: ShopGoodsParam) {
-  const res = await request.get(MODULES_API_URL + '/shop/shop-goods/data', {
+  const res = await request.get<ApiResult<unknown>>(MODULES_API_URL + '/shop/shop-goods/data', {
     params
   });
   if (res.data.code === 0) {
