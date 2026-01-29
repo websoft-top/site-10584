@@ -1,13 +1,9 @@
 <template>
   <a-layout class="min-h-screen layout-shell">
-    <a-layout class="w-full px-4 py-4">
-      <ConsoleHeader
-        :user="user"
-        :user-display-name="userDisplayName"
-        @logout="logout"
-      />
+    <a-layout class="w-full">
+      <SiteHeader />
 
-      <a-layout class="body">
+      <a-layout class="body max-w-screen-xl w-screen">
         <a-layout-sider
           class="sider"
           :width="240"
@@ -29,7 +25,7 @@
                 </template>
               </a-avatar>
               <div v-if="!collapsed" class="sider-title">
-                控制台
+                用户中心
               </div>
             </div>
 
@@ -117,6 +113,7 @@
           </a-layout-content>
         </a-layout>
       </a-layout>
+      <SiteFooter />
     </a-layout>
   </a-layout>
 </template>
@@ -135,6 +132,8 @@ import { TEMPLATE_ID } from '@/config/setting'
 import { getToken, removeToken } from '@/utils/token-util'
 import { clearAuthz, setAuthzFromUser } from '@/utils/permission'
 import { getTenantId } from '@/utils/domain'
+import SiteHeader from "~/components/SiteHeader.vue";
+import SiteFooter from "~/components/SiteFooter.vue";
 
 const route = useRoute()
 const collapsed = ref(false)
@@ -415,7 +414,7 @@ onMounted(async () => {
 }
 
 .body {
-  margin: 16px 0;
+  margin: 16px auto;
 }
 
 .main {

@@ -4,7 +4,6 @@
       <template #extra>
         <a-space>
           <a-button type="primary" @click="navigateTo('/')">返回首页</a-button>
-          <a-button @click="navigateTo('/products')">经营范围</a-button>
           <a-button @click="navigateTo('/contact')">联系我们</a-button>
         </a-space>
       </template>

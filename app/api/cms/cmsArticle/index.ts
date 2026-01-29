@@ -132,7 +132,7 @@ export async function getByCode(code: string) {
 }
 
 export async function getCount(params: CmsArticleParam) {
-  const res = await request.get('/cms/cms-article/data', {
+  const res = await request.get<ApiResult<unknown>>('/cms/cms-article/data', {
     params
   });
   if (res.data.code === 0) {

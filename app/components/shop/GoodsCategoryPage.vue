@@ -126,8 +126,8 @@
 <script setup lang="ts">
 import { pageShopGoods } from '@/api/shop/shopGoods'
 import type { ShopGoods } from '@/api/shop/shopGoods/model'
-import { getShopGoodsCategory } from '@/api/shop/shopGoodsCategory'
-import type { ShopGoodsCategory } from '@/api/shop/shopGoodsCategory/model'
+import { getCmsNavigation } from '@/api/cms/cmsNavigation'
+import type { CmsNavigation } from '@/api/cms/cmsNavigation/model'
 import type { LocationQueryRaw } from 'vue-router'
 
 const route = useRoute()
@@ -195,11 +195,11 @@ function onPageSizeChange(_current: number, nextSize: number) {
   updateQuery({ limit: nextSize, page: 1 })
 }
 
-const { data: category } = await useAsyncData<ShopGoodsCategory | null>(
-  () => `shop-goods-category-${String(route.params.navigationId)}`,
+const { data: navigation } = await useAsyncData<CmsNavigation | null>(
+  () => `cms-navigation-${String(route.params.navigationId)}`,
   async () => {
     if (!isValidCategoryId.value) return null
-    return await getShopGoodsCategory(categoryId.value).catch(() => null)
+    return await getCmsNavigation(categoryId.value).catch(() => null)
   },
   { watch: [categoryId] }
 )
@@ -242,14 +242,16 @@ function pickString(obj: unknown, key: string) {
 }
 
 const pageTitle = computed(() => {
-  const name = category.value?.title?.trim()
+  const nav = navigation.value as unknown as Record<string, unknown> | null
+  const name = nav ? pickString(nav, 'title') || pickString(nav, 'label') : ''
   if (name) return name
   if (isValidCategoryId.value) return `分类 ${categoryId.value}`
   return '商品列表'
 })
 
 const heroStyle = computed(() => {
-  const banner = pickString(category.value, 'image')
+  const nav = navigation.value as unknown as Record<string, unknown> | null
+  const banner = nav ? (pickString(nav, 'banner') || pickString(nav, 'image')) : ''
   if (banner) {
     return {
       backgroundImage: `url(${banner})`
@@ -294,8 +296,9 @@ function resolveGoodsImage(g: ShopGoods) {
       try {
         const parsed = JSON.parse(files) as unknown
         if (Array.isArray(parsed)) {
-          const first = parsed[0] as any
-          const url = typeof first?.url === 'string' ? first.url.trim() : ''
+          const first = parsed[0] as unknown
+          const rec = first && typeof first === 'object' ? (first as Record<string, unknown>) : null
+          const url = rec && typeof rec.url === 'string' ? rec.url.trim() : ''
           if (url) return url
         }
       } catch {

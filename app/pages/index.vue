@@ -198,14 +198,14 @@ const columns = [
 
 const compliance = [
   {
-    title: '经营范围',
+    title: '产品展示',
     desc: '一般项目/许可项目明细与说明',
-    to: '/products'
+    to: '/goods/4476'
   },
   {
     title: '注册地址',
     desc: '南宁市江南区国凯大道东13号神冠胶原智库项目加工厂房',
-    to: '/products'
+    to: '/contact'
   },
   {
     title: '合作咨询',

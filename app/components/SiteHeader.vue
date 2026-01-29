@@ -8,8 +8,9 @@
 
         <div class="topbar-right">
           <div class="hidden md:flex items-center gap-2">
-            <a-button size="small" @click="navigateTo('/products')">经营范围</a-button>
-            <a-button size="small" type="primary" @click="navigateTo('/contact')">联系我们</a-button>
+            <a-button size="small" @click="navigateTo('/join')">招商加盟</a-button>
+            <a-button v-if="isLoggedIn" size="small" type="primary" @click="navigateTo('/console')">用户中心</a-button>
+            <a-button v-else size="small" type="primary" @click="navigateTo('/login')">会员登录</a-button>
           </div>
 
           <a-button class="md:hidden" size="small" @click="open = true">菜单</a-button>
@@ -107,6 +108,7 @@
       <a-space direction="vertical" class="w-full">
         <a-button type="primary" block @click="onNav('/contact')">联系我们</a-button>
         <a-button block @click="onNav('/products')">经营范围</a-button>
+        <a-button block @click="onNav('/join')">招商加盟</a-button>
       </a-space>
     </div>
   </a-drawer>
@@ -116,10 +118,16 @@
 import { mainNav } from '@/config/nav'
 import type { CmsNavigation } from '@/api/cms/cmsNavigation/model'
 import { COMPANY } from '@/config/company'
+import { getToken } from '@/utils/token-util'
 
 const route = useRoute()
 const open = ref(false)
 const isAffixed = ref(false)
+const isHydrated = ref(false)
+const token = ref('')
+
+const TOKEN_EVENT = 'auth-token-changed'
+const isLoggedIn = computed(() => isHydrated.value && !!token.value)
 
 type HeaderNavItem = {
   key: string
@@ -286,6 +294,20 @@ const todayText = computed(() => {
 function onAffixChange(affixed: boolean) {
   isAffixed.value = affixed
 }
+
+function syncToken() {
+  token.value = getToken()
+}
+
+onMounted(() => {
+  isHydrated.value = true
+  syncToken()
+  window.addEventListener(TOKEN_EVENT, syncToken)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener(TOKEN_EVENT, syncToken)
+})
 </script>
 
 <style scoped>

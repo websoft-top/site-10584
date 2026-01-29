@@ -2,7 +2,7 @@
   <div class="mx-auto max-w-screen-xl px-4 py-12">
     <a-typography-title :level="1" class="!mb-2">联系我们</a-typography-title>
     <a-typography-paragraph class="!text-gray-600 !mb-8">
-      填写需求后我们将尽快联系你，为你规划产品套餐、交付开通链路与部署方案（SaaS/私有化）。
+      填写需求后我们将尽快联系你，为你对接供货报价、资质资料与合作方案（渠道/团购/企业采购/门店合作等）。
     </a-typography-paragraph>
 
     <a-row :gutter="[24, 24]">
@@ -29,11 +29,13 @@
                 </a-form-item>
               </a-col>
               <a-col :xs="24" :md="12">
-                <a-form-item label="业务类型" name="delivery">
-                  <a-select v-model:value="form.delivery" placeholder="请选择">
-                    <a-select-option value="saas">售前咨询</a-select-option>
-                    <a-select-option value="private">售后服务</a-select-option>
-                    <a-select-option value="hybrid">留意反馈</a-select-option>
+                <a-form-item label="咨询方向" name="consultType">
+                  <a-select v-model:value="form.consultType" placeholder="请选择">
+                    <a-select-option value="cooperation">合作咨询</a-select-option>
+                    <a-select-option value="purchase">企业采购</a-select-option>
+                    <a-select-option value="dealer">渠道经销</a-select-option>
+                    <a-select-option value="service">技术服务</a-select-option>
+                    <a-select-option value="other">其他</a-select-option>
                   </a-select>
                 </a-form-item>
               </a-col>
@@ -43,7 +45,7 @@
               <a-textarea
                 v-model:value="form.need"
                 :rows="5"
-                placeholder="例如：需要企业官网/电商/小程序；是否需要模板/插件市场；是否需要支付即开通等"
+                placeholder="例如：合作方向、所在城市与规模、对资质/发票/配送的要求等"
               />
             </a-form-item>
 
@@ -66,7 +68,7 @@
             <a-alert
               show-icon
               type="info"
-              message="如需更快响应，可在需求描述中留下可联系时间段。"
+              message="如需更快响应，请在需求描述中留下可联系时间段，以及微信/邮箱（选填）。"
             />
           </div>
         </a-card>
@@ -82,8 +84,8 @@ import { addCmsOrder } from '@/api/cms/cmsOrder'
 import { usePageSeo } from '@/composables/usePageSeo'
 
 usePageSeo({
-  title: '联系我们 - 预约演示 / 私有化部署 / 产品开通',
-  description: '预约演示与咨询：SaaS 平台、私有化部署、模板/插件市场与支付即开通业务链路。',
+  title: '联系我们 - 合作咨询 / 供货与采购对接',
+  description: '合作咨询与采购对接：供货报价、资质资料、配送方案与长期合作建议。',
   path: '/contact'
 })
 
@@ -91,7 +93,7 @@ const form = reactive({
   name: '',
   phone: '',
   company: '',
-  delivery: undefined as undefined | 'saas' | 'private' | 'hybrid',
+  consultType: undefined as undefined | 'cooperation' | 'purchase' | 'dealer' | 'service' | 'other',
   need: ''
 })
 
@@ -106,30 +108,35 @@ const rules = {
 }
 
 const tips = [
-  '你希望售卖哪些产品（官网/电商/小程序/门户等）？',
-  '是否需要模板/插件市场（购买、授权、更新）？',
-  '是否需要“支付即开通”（自动创建租户/初始化模块与数据）？',
-  '交付方式：SaaS 或私有化部署？是否有合规要求？'
+  '合作方向：渠道经销/团购/企业采购/门店合作/技术服务？',
+  '所在城市与可覆盖区域（渠道/门店/客户类型）？',
+  '预计需求规模与周期（首批/月度/长期）？',
+  '资质与结算：是否需要资质文件、开票类型与账期？',
+  '交付与配送：自提/同城/快递/冷链，期望时效？'
 ]
 
 async function onSubmit() {
   if (submitting.value) return
   submitting.value = true
   try {
-    const deliveryLabel =
-      form.delivery === 'saas'
-        ? 'SaaS（云端）'
-        : form.delivery === 'private'
-          ? '私有化部署'
-          : form.delivery === 'hybrid'
-            ? '混合部署'
-            : '未选择'
+    const consultTypeLabel =
+      form.consultType === 'cooperation'
+        ? '合作咨询'
+        : form.consultType === 'purchase'
+          ? '企业采购'
+          : form.consultType === 'dealer'
+            ? '渠道经销'
+            : form.consultType === 'service'
+              ? '技术服务'
+              : form.consultType === 'other'
+                ? '其他'
+                : '未选择'
 
     const content = [
       `姓名：${form.name || '-'}`,
       `手机号：${form.phone || '-'}`,
       `公司/团队：${form.company || '-'}`,
-      `交付方式：${deliveryLabel}`,
+      `咨询方向：${consultTypeLabel}`,
       '',
       '需求描述：',
       form.need || '-'

@@ -86,7 +86,9 @@
 
                 <a-list-item-meta :description="resolveArticleOverview(item)">
                   <template #title>
-                    <span class="article-title">{{ resolveArticleTitle(item) }}</span>
+                    <NuxtLink class="article-title" :to="resolveArticleLink(item)">
+                      {{ resolveArticleTitle(item) }}
+                    </NuxtLink>
                   </template>
                 </a-list-item-meta>
 
@@ -251,6 +253,22 @@ function resolveArticleTitle(a: CmsArticle) {
   return String(a.title || a.code || '未命名文章').trim()
 }
 
+function resolveArticleLink(a: CmsArticle) {
+  const articleId = typeof a.articleId === 'number' && Number.isFinite(a.articleId) ? a.articleId : NaN
+  const code = String(a.code || '').trim()
+  return {
+    path: '/article-item',
+    query: {
+      id: Number.isFinite(articleId) ? String(articleId) : undefined,
+      code: !Number.isFinite(articleId) && code ? code : undefined,
+      navId: Number.isFinite(navigationId.value) ? String(navigationId.value) : undefined,
+      page: String(page.value),
+      limit: String(limit.value),
+      q: keywords.value || undefined
+    }
+  }
+}
+
 function resolveArticleImage(a: CmsArticle) {
   const img = String(a.image || '').trim()
   return img || ''
@@ -350,6 +368,7 @@ useHead(() => ({
   font-size: 18px;
   font-weight: 800;
   color: rgba(0, 0, 0, 0.88);
+  text-decoration: none;
 }
 
 .article-meta {

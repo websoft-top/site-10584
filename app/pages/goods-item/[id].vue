@@ -5,8 +5,8 @@
         <a-breadcrumb-item>
           <NuxtLink to="/">首页</NuxtLink>
         </a-breadcrumb-item>
-        <a-breadcrumb-item>
-          <span>商品</span>
+        <a-breadcrumb-item v-if="Number.isFinite(categoryId)">
+          <NuxtLink :to="`/product/${categoryId}`">{{ categoryTitle || `分类 ${categoryId}` }}</NuxtLink>
         </a-breadcrumb-item>
         <a-breadcrumb-item>{{ title }}</a-breadcrumb-item>
       </a-breadcrumb>
@@ -117,6 +117,8 @@
 <script setup lang="ts">
 import { getShopGoods } from '@/api/shop/shopGoods'
 import type { ShopGoods } from '@/api/shop/shopGoods/model'
+import { getCmsNavigation } from '@/api/cms/cmsNavigation'
+import type { CmsNavigation } from '@/api/cms/cmsNavigation/model'
 
 const route = useRoute()
 const router = useRouter()
@@ -205,6 +207,27 @@ const categoryIdText = computed(() => {
   const g = goods.value as unknown as Record<string, unknown> | null
   const n = g ? pickNumber(g, 'categoryId') : undefined
   return typeof n === 'number' ? String(n) : '-'
+})
+
+const categoryId = computed(() => {
+  const g = goods.value as unknown as Record<string, unknown> | null
+  const n = g ? pickNumber(g, 'categoryId') : undefined
+  return typeof n === 'number' && Number.isFinite(n) ? n : NaN
+})
+
+const { data: categoryNav } = await useAsyncData<CmsNavigation | null>(
+  () => `cms-navigation-${String(categoryId.value)}`,
+  async () => {
+    if (!Number.isFinite(categoryId.value)) return null
+    return await getCmsNavigation(categoryId.value).catch(() => null)
+  },
+  { watch: [categoryId] }
+)
+
+const categoryTitle = computed(() => {
+  const nav = categoryNav.value as unknown as Record<string, unknown> | null
+  if (!nav) return ''
+  return pickString(nav, 'title') || pickString(nav, 'label')
 })
 
 const createTime = computed(() => {
@@ -396,4 +419,3 @@ useHead(() => ({
   font-weight: 700;
 }
 </style>
-
