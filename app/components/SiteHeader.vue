@@ -35,9 +35,9 @@
         <div class="mx-auto flex max-w-screen-xl items-center justify-between gap-3 px-4">
           <NuxtLink to="/" class="navbar-brand">
             <img class="navbar-logo" :src="logoUrl" :alt="siteName" />
-<!--            <span class="navbar-brand-name">-->
-<!--              {{ siteName }}-->
-<!--            </span>-->
+            <span class="navbar-brand-name">
+              {{ siteName }}
+            </span>
           </NuxtLink>
           <nav class="nav hidden md:flex">
             <template v-for="item in navItems" :key="item.key">
@@ -377,6 +377,7 @@ const todayText = computed(() => {
 }
 
 .navbar-brand-name {
+  color: #e7ffe5;
   font-size: 15px;
   letter-spacing: 0.02em;
   white-space: nowrap;
